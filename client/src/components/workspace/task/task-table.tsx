@@ -109,6 +109,7 @@ const DataTableFilterToolbar: FC<DataTableFilterToolbarProps> = ({
 
   const { data } = useGetProjectsInWorkspaceQuery({
     workspaceId,
+    skip: !workspaceId, // Skip the query if workspaceId is undefined
   });
 
   const { data: memberData } = useGetWorkspaceMembers(workspaceId);

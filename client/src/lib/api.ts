@@ -22,6 +22,11 @@ import {
   LoginResponseType,
   loginType,
   registerType,
+  registerWithOTPType,
+  verifyOTPType,
+  resendOTPType,
+  RegisterWithOTPResponseType,
+  VerifyOTPResponseType,
   WorkspaceByIdResponseType,
   EditWorkspaceType,
 } from "@/types/api.type";
@@ -36,6 +41,25 @@ export const loginMutationFn = async (
 export const registerMutationFn = async (data: registerType) =>
   await API.post("/auth/register", data);
 
+export const registerWithOTPMutationFn = async (
+  data: registerWithOTPType
+): Promise<RegisterWithOTPResponseType> => {
+  const response = await API.post("/auth/register-with-otp", data);
+  return response.data;
+};
+
+export const verifyOTPMutationFn = async (
+  data: verifyOTPType
+): Promise<VerifyOTPResponseType> => {
+  const response = await API.post("/auth/verify-email-otp", data);
+  return response.data;
+};
+
+export const resendOTPMutationFn = async (data: resendOTPType) => {
+  const response = await API.post("/auth/resend-otp", data);
+  return response.data;
+};
+
 export const logoutMutationFn = async () => await API.post("/auth/logout");
 
 export const getCurrentUserQueryFn =
@@ -43,6 +67,32 @@ export const getCurrentUserQueryFn =
     const response = await API.get(`/user/current`);
     return response.data;
   };
+
+export const getUserProfileQueryFn =
+  async (): Promise<CurrentUserResponseType> => {
+    const response = await API.get(`/user/profile`);
+    return response.data;
+  };
+
+export const updateUserProfileMutationFn = async (data: {
+  name: string;
+  mobile?: string;
+}) => {
+  const response = await API.put("/user/profile", data);
+  return response.data;
+};
+
+export const updateProfilePhotoMutationFn = async (file: File) => {
+  const formData = new FormData();
+  formData.append("profilePhoto", file);
+  
+  const response = await API.put("/user/profile/photo", formData, {
+    headers: {
+      "Content-Type": "multipart/form-data",
+    },
+  });
+  return response.data;
+};
 
 //********* WORKSPACE ****************
 //************* */
@@ -119,6 +169,19 @@ export const invitedUserJoinWorkspaceMutationFn = async (
   workspaceId: string;
 }> => {
   const response = await API.post(`/member/workspace/${iniviteCode}/join`);
+  return response.data;
+};
+
+export const removeMemberMutationFn = async ({
+  workspaceId,
+  memberUserId,
+}: {
+  workspaceId: string;
+  memberUserId: string;
+}) => {
+  const response = await API.delete(
+    `/member/workspace/${workspaceId}/member/${memberUserId}`
+  );
   return response.data;
 };
 

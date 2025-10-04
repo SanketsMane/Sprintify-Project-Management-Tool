@@ -2,7 +2,9 @@ import { TaskPriorityEnum, TaskStatusEnum } from "../enums/task.enum";
 import MemberModel from "../models/member.model";
 import ProjectModel from "../models/project.model";
 import TaskModel from "../models/task.model";
+import UserModel from "../models/user.model";
 import { BadRequestException, NotFoundException } from "../utils/appError";
+import { sendTaskAssignmentEmail } from "./email.service";
 
 export const createTaskService = async (
   workspaceId: string,
@@ -50,6 +52,29 @@ export const createTaskService = async (
 
   await task.save();
 
+  // Send email notification if task is assigned to someone
+  if (assignedTo) {
+    try {
+      const assignedUser = await UserModel.findById(assignedTo);
+      const creator = await UserModel.findById(userId);
+      
+      if (assignedUser && assignedUser.email && creator) {
+        await sendTaskAssignmentEmail(
+          assignedUser.email,
+          assignedUser.name,
+          title,
+          description || "No description provided",
+          "Sprintify Workspace", // workspace name - we can enhance this later
+          project.name,
+          dueDate ? new Date(dueDate) : undefined
+        );
+      }
+    } catch (emailError) {
+      // Log email error but don't fail the task creation
+      console.error("Failed to send task assignment email:", emailError);
+    }
+  }
+
   return { task };
 };
 
@@ -82,6 +107,8 @@ export const updateTaskService = async (
     );
   }
 
+  const previousAssignedTo = task.assignedTo?.toString();
+  
   const updatedTask = await TaskModel.findByIdAndUpdate(
     taskId,
     {
@@ -92,6 +119,28 @@ export const updateTaskService = async (
 
   if (!updatedTask) {
     throw new BadRequestException("Failed to update task");
+  }
+
+  // Send email notification if task assignment changed and there's a new assignee
+  if (body.assignedTo && body.assignedTo !== previousAssignedTo) {
+    try {
+      const assignedUser = await UserModel.findById(body.assignedTo);
+      
+      if (assignedUser && assignedUser.email) {
+        await sendTaskAssignmentEmail(
+          assignedUser.email,
+          assignedUser.name,
+          body.title,
+          body.description || "No description provided",
+          "Sprintify Workspace", // workspace name - we can enhance this later
+          project.name,
+          body.dueDate ? new Date(body.dueDate) : undefined
+        );
+      }
+    } catch (emailError) {
+      // Log email error but don't fail the task update
+      console.error("Failed to send task assignment email:", emailError);
+    }
   }
 
   return { updatedTask };

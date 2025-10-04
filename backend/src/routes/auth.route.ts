@@ -6,6 +6,9 @@ import {
   loginController,
   logOutController,
   registerUserController,
+  registerWithOTPController,
+  verifyEmailOTPController,
+  resendOTPController,
 } from "../controllers/auth.controller";
 
 const failedUrl = `${config.FRONTEND_GOOGLE_CALLBACK_URL}?status=failure`;
@@ -13,6 +16,9 @@ const failedUrl = `${config.FRONTEND_GOOGLE_CALLBACK_URL}?status=failure`;
 const authRoutes = Router();
 
 authRoutes.post("/register", registerUserController);
+authRoutes.post("/register-with-otp", registerWithOTPController);
+authRoutes.post("/verify-email-otp", verifyEmailOTPController);
+authRoutes.post("/resend-otp", resendOTPController);
 authRoutes.post("/login", loginController);
 
 authRoutes.post("/logout", logOutController);

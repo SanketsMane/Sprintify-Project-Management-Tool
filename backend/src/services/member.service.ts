@@ -71,3 +71,58 @@ export const joinWorkspaceByInviteService = async (
 
   return { workspaceId: workspace._id, role: role.name };
 };
+
+// Remove member from workspace (admin only)
+export const removeMemberService = async (
+  adminUserId: string,
+  workspaceId: string,
+  memberUserId: string
+) => {
+  // Check if the admin user has permission to remove members
+  const adminMember = await MemberModel.findOne({
+    userId: adminUserId,
+    workspaceId,
+  }).populate("role");
+
+  if (!adminMember) {
+    throw new UnauthorizedException(
+      "You are not a member of this workspace",
+      ErrorCodeEnum.ACCESS_UNAUTHORIZED
+    );
+  }
+
+  const adminRole = adminMember.role?.name;
+  if (adminRole !== Roles.ADMIN && adminRole !== Roles.OWNER) {
+    throw new UnauthorizedException(
+      "You don't have permission to remove members",
+      ErrorCodeEnum.ACCESS_UNAUTHORIZED
+    );
+  }
+
+  // Check if the member to be removed exists
+  const memberToRemove = await MemberModel.findOne({
+    userId: memberUserId,
+    workspaceId,
+  }).populate("role");
+
+  if (!memberToRemove) {
+    throw new NotFoundException("Member not found in this workspace");
+  }
+
+  // Prevent removing workspace owner
+  const memberRole = memberToRemove.role?.name;
+  if (memberRole === Roles.OWNER) {
+    throw new BadRequestException("Cannot remove workspace owner");
+  }
+
+  // Remove the member
+  await MemberModel.deleteOne({
+    userId: memberUserId,
+    workspaceId,
+  });
+
+  return {
+    message: "Member removed successfully",
+    removedMemberId: memberUserId,
+  };
+};

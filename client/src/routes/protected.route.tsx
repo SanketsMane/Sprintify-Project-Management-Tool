@@ -6,6 +6,8 @@ const ProtectedRoute = () => {
   const { data: authData, isLoading } = useAuth();
   const user = authData?.user;
 
+  console.log("ProtectedRoute - isLoading:", isLoading, "user:", user ? "authenticated" : "not authenticated");
+
   if (isLoading) {
     return <DashboardSkeleton />;
   }

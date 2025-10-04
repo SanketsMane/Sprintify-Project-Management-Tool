@@ -19,11 +19,49 @@ export type registerType = {
   password: string;
 };
 
+export type registerWithOTPType = {
+  name: string;
+  email: string;
+  password: string;
+  role: string;
+};
+
+export type verifyOTPType = {
+  email: string;
+  otp: string;
+};
+
+export type resendOTPType = {
+  email: string;
+};
+
+export type RegisterWithOTPResponseType = {
+  message: string;
+  userId: string;
+  email: string;
+};
+
+export type VerifyOTPResponseType = {
+  message: string;
+  user: UserType;
+};
+
+export type UpdateProfileType = {
+  name: string;
+  mobile?: string;
+};
+
+export type UpdateProfileResponseType = {
+  message: string;
+  user: UserType;
+};
+
 // USER TYPE
 export type UserType = {
   _id: string;
   name: string;
   email: string;
+  mobile?: string;
   profilePicture: string | null;
   isActive: true;
   lastLogin: null;

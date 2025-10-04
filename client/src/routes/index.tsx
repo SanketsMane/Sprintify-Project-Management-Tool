@@ -9,18 +9,21 @@ import {
 import AppLayout from "@/layout/app.layout";
 import BaseLayout from "@/layout/base.layout";
 import NotFound from "@/page/errors/NotFound";
+import DebugAuth from "@/page/debug/DebugAuth";
 
 function AppRoutes() {
   return (
     <BrowserRouter>
       <Routes>
+        {/* Base routes (invites, etc.) */}
         <Route element={<BaseLayout />}>
           {baseRoutePaths.map((route) => (
             <Route key={route.path} path={route.path} element={route.element} />
           ))}
         </Route>
 
-        <Route path="/" element={<AuthRoute />}>
+        {/* Authentication routes - wrap with AuthRoute */}
+        <Route element={<AuthRoute />}>
           <Route element={<BaseLayout />}>
             {authenticationRoutePaths.map((route) => (
               <Route
@@ -32,8 +35,8 @@ function AppRoutes() {
           </Route>
         </Route>
 
-        {/* Protected Route */}
-        <Route path="/" element={<ProtectedRoute />}>
+        {/* Protected routes - workspace, profile, etc. */}
+        <Route element={<ProtectedRoute />}>
           <Route element={<AppLayout />}>
             {protectedRoutePaths.map((route) => (
               <Route
@@ -44,6 +47,10 @@ function AppRoutes() {
             ))}
           </Route>
         </Route>
+
+        {/* Debug route - temporary */}
+        <Route path="/debug-auth" element={<DebugAuth />} />
+
         {/* Catch-all for undefined routes */}
         <Route path="*" element={<NotFound />} />
       </Routes>

@@ -13,6 +13,7 @@ const RecentProjects = () => {
     workspaceId,
     pageNumber: 1,
     pageSize: 10,
+    skip: !workspaceId, // Skip the query if workspaceId is undefined
   });
 
   const projects = data?.projects || [];

@@ -40,6 +40,10 @@ const InviteUser = () => {
         queryClient.resetQueries({
           queryKey: ["userWorkspaces"],
         });
+        // Also invalidate members query for the workspace the user just joined
+        queryClient.invalidateQueries({
+          queryKey: ["members", data.workspaceId],
+        });
         navigate(`/workspace/${data.workspaceId}`);
       },
       onError: (error) => {
@@ -55,21 +59,18 @@ const InviteUser = () => {
   return (
     <div className="flex min-h-svh flex-col items-center justify-center gap-6 bg-muted p-6 md:p-10">
       <div className="flex w-full max-w-md flex-col gap-6">
-        <Link
-          to="/"
-          className="flex items-center gap-2 self-center font-medium"
-        >
+        <div className="flex items-center gap-2 self-center font-medium">
           <Logo />
-          Team Sync.
-        </Link>
+          Sprintify.
+        </div>
         <div className="flex flex-col gap-6">
           <Card>
             <CardHeader className="text-center">
               <CardTitle className="text-xl">
-                Hey there! You're invited to join a TeamSync Workspace!
+                Hey there! You're invited to join a Sprintify Workspace!
               </CardTitle>
               <CardDescription>
-                Looks like you need to be logged into your TeamSync account to
+                Looks like you need to be logged into your Sprintify account to
                 join this Workspace.
               </CardDescription>
             </CardHeader>

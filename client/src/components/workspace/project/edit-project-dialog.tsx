@@ -1,5 +1,6 @@
 import { Edit3 } from "lucide-react";
-import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogTrigger, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
 import EditProjectForm from "./edit-project-form";
 import { ProjectType } from "@/types/api.type";
 import { useState } from "react";
@@ -19,6 +20,12 @@ const EditProjectDialog = (props: { project?: ProjectType }) => {
           </button>
         </DialogTrigger>
         <DialogContent className="sm:max-w-lg border-0">
+          <VisuallyHidden>
+            <DialogTitle>Edit Project</DialogTitle>
+            <DialogDescription>
+              Update project details and manage your project settings.
+            </DialogDescription>
+          </VisuallyHidden>
           <EditProjectForm project={props.project} onClose={onClose} />
         </DialogContent>
       </Dialog>

@@ -38,22 +38,24 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
   } = useAuth();
   const user = authData?.user;
 
+  // Only fetch workspace data if we have a workspaceId
   const {
     data: workspaceData,
     isLoading: workspaceLoading,
     error: workspaceError,
     refetch: refetchWorkspace,
-  } = useGetWorkspaceQuery(workspaceId);
+  } = useGetWorkspaceQuery(workspaceId || "");
 
   const workspace = workspaceData?.workspace;
 
   useEffect(() => {
-    if (workspaceError) {
+    // Only redirect on workspace errors if we're actually trying to access a workspace
+    if (workspaceError && workspaceId) {
       if (workspaceError?.errorCode === "ACCESS_UNAUTHORIZED") {
         navigate("/"); // Redirect if the user is not a member of the workspace
       }
     }
-  }, [navigate, workspaceError]);
+  }, [navigate, workspaceError, workspaceId]);
 
   const permissions = usePermissions(user, workspace);
 

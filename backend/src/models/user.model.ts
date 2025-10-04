@@ -5,8 +5,13 @@ export interface UserDocument extends Document {
   name: string;
   email: string;
   password?: string;
+  mobile?: string;
+  role?: string;
   profilePicture: string | null;
   isActive: boolean;
+  isEmailVerified: boolean;
+  emailVerificationToken?: string;
+  emailVerificationExpires?: Date;
   lastLogin: Date | null;
   createdAt: Date;
   updatedAt: Date;
@@ -30,6 +35,16 @@ const userSchema = new Schema<UserDocument>(
       lowercase: true,
     },
     password: { type: String, select: true },
+    mobile: {
+      type: String,
+      trim: true,
+      default: null,
+    },
+    role: {
+      type: String,
+      trim: true,
+      default: null,
+    },
     profilePicture: {
       type: String,
       default: null,
@@ -39,6 +54,9 @@ const userSchema = new Schema<UserDocument>(
       ref: "Workspace",
     },
     isActive: { type: Boolean, default: true },
+    isEmailVerified: { type: Boolean, default: false },
+    emailVerificationToken: { type: String, default: null },
+    emailVerificationExpires: { type: Date, default: null },
     lastLogin: { type: Date, default: null },
   },
   {

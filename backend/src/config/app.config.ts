@@ -15,6 +15,13 @@ const appConfig = () => ({
 
   FRONTEND_ORIGIN: getEnv("FRONTEND_ORIGIN", "localhost"),
   FRONTEND_GOOGLE_CALLBACK_URL: getEnv("FRONTEND_GOOGLE_CALLBACK_URL"),
+
+  // Email Configuration
+  EMAIL_HOST: getEnv("EMAIL_HOST", "smtp.gmail.com"),
+  EMAIL_PORT: getEnv("EMAIL_PORT", "587"),
+  EMAIL_USER: getEnv("EMAIL_USER"),
+  EMAIL_PASSWORD: getEnv("EMAIL_PASSWORD"),
+  EMAIL_FROM: getEnv("EMAIL_FROM"),
 });
 
 export const config = appConfig();

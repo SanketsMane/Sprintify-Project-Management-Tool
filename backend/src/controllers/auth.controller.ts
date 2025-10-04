@@ -2,8 +2,14 @@ import { NextFunction, Request, Response } from "express";
 import { asyncHandler } from "../middlewares/asyncHandler.middleware";
 import { config } from "../config/app.config";
 import { registerSchema } from "../validation/auth.validation";
+import { registrationWithRoleSchema, verifyEmailOTPSchema, resendOTPSchema } from "../validation/user.validation";
 import { HTTPSTATUS } from "../config/http.config";
-import { registerUserService } from "../services/auth.service";
+import { 
+  registerUserService, 
+  registerUserWithOTPService,
+  verifyOTPAndCompleteRegistrationService,
+  resendOTPService
+} from "../services/auth.service";
 import passport from "passport";
 
 export const googleLoginCallback = asyncHandler(
@@ -85,5 +91,41 @@ export const logOutController = asyncHandler(
     return res
       .status(HTTPSTATUS.OK)
       .json({ message: "Logged out successfully" });
+  }
+);
+
+// New registration with role and OTP
+export const registerWithOTPController = asyncHandler(
+  async (req: Request, res: Response) => {
+    const body = registrationWithRoleSchema.parse(req.body);
+
+    const result = await registerUserWithOTPService(body);
+
+    return res.status(HTTPSTATUS.CREATED).json(result);
+  }
+);
+
+// Verify email OTP
+export const verifyEmailOTPController = asyncHandler(
+  async (req: Request, res: Response) => {
+    const body = verifyEmailOTPSchema.parse(req.body);
+
+    const result = await verifyOTPAndCompleteRegistrationService(
+      body.email,
+      body.otp
+    );
+
+    return res.status(HTTPSTATUS.OK).json(result);
+  }
+);
+
+// Resend OTP
+export const resendOTPController = asyncHandler(
+  async (req: Request, res: Response) => {
+    const body = resendOTPSchema.parse(req.body);
+
+    const result = await resendOTPService(body.email);
+
+    return res.status(HTTPSTATUS.OK).json(result);
   }
 );

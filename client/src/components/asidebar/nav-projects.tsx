@@ -61,6 +61,7 @@ export function NavProjects() {
       workspaceId,
       pageSize,
       pageNumber,
+      skip: !workspaceId, // Skip the query if workspaceId is undefined
     });
 
   const projects = data?.projects || [];
@@ -103,6 +104,11 @@ export function NavProjects() {
       }
     );
   };
+  // Don't render the projects section if we don't have a workspaceId
+  if (!workspaceId) {
+    return null;
+  }
+
   return (
     <>
       <SidebarGroup className="group-data-[collapsible=icon]:hidden">
