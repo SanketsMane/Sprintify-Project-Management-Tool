@@ -1,0 +1,50 @@
+{
+  "name": "sprintify-project-management-tool",
+  "version": "1.0.0",
+  "description": "Sprintify - Advanced B2B Project Management SaaS Platform built with MERN Stack",
+  "main": "index.js",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev --prefix backend\" \"npm run dev --prefix client\"",
+    "build": "npm run build --prefix backend && npm run build --prefix client",
+    "start": "npm run start --prefix backend",
+    "install:all": "npm install && npm install --prefix backend && npm install --prefix client",
+    "clean": "rm -rf node_modules backend/node_modules client/node_modules backend/dist client/dist"
+  },
+  "keywords": [
+    "project-management",
+    "saas",
+    "collaboration",
+    "mern-stack",
+    "nodejs",
+    "react",
+    "typescript",
+    "mongodb",
+    "express"
+  ],
+  "author": {
+    "name": "Sanket Mane",
+    "email": "contactsanket1@gmail.com",
+    "url": "https://github.com/SanketsMane"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SanketsMane/Sprintify-Project-Management-Tool.git"
+  },
+  "bugs": {
+    "url": "https://github.com/SanketsMane/Sprintify-Project-Management-Tool/issues"
+  },
+  "homepage": "https://github.com/SanketsMane/Sprintify-Project-Management-Tool#readme",
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

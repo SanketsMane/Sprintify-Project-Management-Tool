@@ -1,7 +1,7 @@
 {
-  "name": "backend",
+  "name": "sprintify-backend",
   "version": "1.0.0",
-  "description": "",
+  "description": "Backend API for Sprintify - Advanced Project Management SaaS Platform",
   "main": "index.js",
   "scripts": {
     "seed": "ts-node src/seeders/role.seeder.ts",
@@ -9,9 +9,29 @@
     "build": "tsc && cp /package.json ./dist",
     "start": "node dist/index.js"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "keywords": [
+    "project-management",
+    "saas",
+    "collaboration",
+    "nodejs",
+    "express",
+    "mongodb",
+    "typescript"
+  ],
+  "author": {
+    "name": "Sanket Mane",
+    "email": "contactsanket1@gmail.com",
+    "url": "https://github.com/SanketsMane"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SanketsMane/Sprintify-Project-Management-Tool.git"
+  },
+  "bugs": {
+    "url": "https://github.com/SanketsMane/Sprintify-Project-Management-Tool/issues"
+  },
+  "homepage": "https://github.com/SanketsMane/Sprintify-Project-Management-Tool#readme",
   "dependencies": {
     "bcrypt": "^5.1.1",
     "cookie-session": "^2.1.0",

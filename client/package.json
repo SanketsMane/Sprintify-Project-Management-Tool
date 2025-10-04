@@ -1,8 +1,23 @@
 {
-  "name": "client",
+  "name": "sprintify-frontend",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
+  "description": "Frontend application for Sprintify - Advanced Project Management SaaS Platform",
+  "author": {
+    "name": "Sanket Mane",
+    "email": "contactsanket1@gmail.com",
+    "url": "https://github.com/SanketsMane"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SanketsMane/Sprintify-Project-Management-Tool.git"
+  },
+  "bugs": {
+    "url": "https://github.com/SanketsMane/Sprintify-Project-Management-Tool/issues"
+  },
+  "homepage": "https://github.com/SanketsMane/Sprintify-Project-Management-Tool#readme",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
